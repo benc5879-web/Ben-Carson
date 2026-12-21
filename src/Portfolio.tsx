@@ -10,7 +10,7 @@ const SITE = {
   behance: "https://www.behance.net/bennybunch",
   github: "", // <- add https://github.com/benc5879-web here once your repo is public
   cv: "/Ben-Carson-CV.pdf",
-  formEndpoint: "", // <- paste your Formspree URL, e.g. https://formspree.io/f/xxxxxxx
+  formEndpoint: "", // <- paste your Formspree URL, e.g. https://formspree.io/f/xaejplkl
   socials: [
     { label: "Instagram", href: "https://instagram.com/b.e.n.carson" },
     { label: "LinkedIn", href: "https://www.linkedin.com/in/benard-ogutu-76053640a/" },
@@ -727,7 +727,7 @@ function Contact() {
     if (!SITE.formEndpoint) { setStatus("unconfigured"); return; }
     setStatus("sending");
     try {
-      const r = await fetch(SITE.formEndpoint, { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify(f) });
+      const r = await fetch(SITE.formEndpoint, { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify({ ...f, _subject: `Portfolio message: ${f.subject}` }) });
       if (!r.ok) throw new Error();
       setStatus("sent");
       setF({ name: "", email: "", subject: "", message: "" });
