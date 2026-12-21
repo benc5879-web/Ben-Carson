@@ -8,9 +8,9 @@ const SITE = {
   email: "bencarson4002@gmail.com", // <- change
   whatsapp: "254706898323", // <- country code + number, no "+" or spaces
   behance: "https://www.behance.net/bennybunch",
-  github: "", // <- add https://github.com/benc5879-web here once your repo is public
+  github: "https://github.com/benc5879-web", // <- add https://github.com/benc5879-web here once your repo is public
   cv: "/Ben-Carson-CV.pdf",
-  formEndpoint: "", // <- paste your Formspree URL, e.g. https://formspree.io/f/xaejplkl
+  formEndpoint: "https://formspree.io/f/xaejplkl", // <- paste your Formspree URL, e.g. https://formspree.io/f/xaejplkl
   socials: [
     { label: "Instagram", href: "https://instagram.com/b.e.n.carson" },
     { label: "LinkedIn", href: "https://www.linkedin.com/in/benard-ogutu-76053640a/" },
