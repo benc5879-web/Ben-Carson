@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState, type FormEvent, type ReactNode } from "react";
-
+import DesignReel from "./DesignReel";
 /* =====================================================================
    EDIT YOUR CONTENT HERE. Everything on the page comes from this block.
    ===================================================================== */
@@ -855,6 +855,7 @@ export default function Portfolio() {
         <About />
         <Services />
         <Work />
+        <DesignReel />
         <Experience />
         <Purpose />
         <Values />
