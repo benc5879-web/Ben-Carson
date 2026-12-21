@@ -1,5 +1,9 @@
 import { useEffect, useMemo, useState, type FormEvent, type ReactNode } from "react";
 import DesignReel from "./DesignReel";
+import {
+  FaEnvelope, FaWhatsapp, FaBehance, FaGithub,
+  FaLinkedinIn, FaXTwitter, FaInstagram,
+} from "react-icons/fa6";
 /* =====================================================================
    EDIT YOUR CONTENT HERE. Everything on the page comes from this block.
    ===================================================================== */
@@ -17,6 +21,39 @@ const SITE = {
     { label: "X", href: "https://x.com/BenCarsonxw3h" },
   ],
 };
+
+const social = (label: string) =>
+  SITE.socials.find((s) => s.label === label)?.href;
+
+const CONTACT_LINKS = [
+  { label: "Email", href: `mailto:${SITE.email}`, Icon: FaEnvelope },
+  { label: "WhatsApp", href: `https://wa.me/${SITE.whatsapp}`, Icon: FaWhatsapp },
+  { label: "Behance", href: SITE.behance, Icon: FaBehance },
+  { label: "GitHub", href: SITE.github, Icon: FaGithub },
+  { label: "LinkedIn", href: social("LinkedIn"), Icon: FaLinkedinIn },
+  { label: "X", href: social("X"), Icon: FaXTwitter },
+  { label: "Instagram", href: social("Instagram"), Icon: FaInstagram },
+].filter((l) => l.href);
+
+function ContactIcons() {
+  return (
+    <div className="flex flex-wrap gap-3">
+      {CONTACT_LINKS.map(({ label, href, Icon }) => (
+        <a
+          key={label}
+          href={href}
+          target={href?.startsWith("mailto:") ? undefined : "_blank"}
+          rel="noreferrer"
+          aria-label={label}
+          title={label}
+          className="flex h-12 w-12 items-center justify-center rounded-full border border-indigo-900/20 bg-white text-xl text-indigo-900 shadow-sm transition hover:-translate-y-0.5 hover:bg-indigo-900 hover:text-white"
+        >
+          <Icon />
+        </a>
+      ))}
+    </div>
+  );
+}
 
 const CATEGORIES = [
   "Web & Software",
@@ -751,14 +788,9 @@ function Contact() {
       <div className="relative mx-auto grid max-w-6xl gap-12 px-5 md:grid-cols-12">
         <div className="md:col-span-5">
           <h2 data-rv className="font-display text-4xl font-bold leading-tight text-navy md:text-5xl">Have an idea? Let's create something meaningful.</h2>
-          <ul className="mt-8 space-y-3">
-            <li><a className="underline decoration-orange decoration-2 underline-offset-4" href={`mailto:${SITE.email}`}>{SITE.email}</a></li>
-            <li><a className="underline decoration-orange decoration-2 underline-offset-4" href={`https://wa.me/${SITE.whatsapp}`} target="_blank" rel="noreferrer">Message me on WhatsApp</a></li>
-            <li><a className="underline decoration-orange decoration-2 underline-offset-4" href={SITE.behance} target="_blank" rel="noreferrer">Behance</a></li>
-            {SOCIALS.map((s) => (
-              <li key={s.label}><a className="underline decoration-orange decoration-2 underline-offset-4" href={s.href} target="_blank" rel="noreferrer">{s.label}</a></li>
-            ))}
-          </ul>
+         <div className="mt-8">
+  <ContactIcons />
+</div>
         </div>
         <form onSubmit={submit} noValidate className="space-y-5 md:col-span-7">
           {field("name", "Name")}
